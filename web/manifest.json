@@ -1,0 +1,35 @@
+{
+    "name": "BakeMate - 베이커리 원가관리",
+    "short_name": "BakeMate",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#F7EFE6",
+    "theme_color": "#6B4A32",
+    "description": "제품·재료·레시피·입고 원장으로 베이커리 원가와 마진을 자동 계산하는 매장 관리 앱",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
