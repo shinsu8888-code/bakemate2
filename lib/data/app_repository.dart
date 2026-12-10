@@ -31,8 +31,12 @@ class AppRepository {
 
   bool get hasData => products.isNotEmpty;
 
-  Future<void> init({bool seed = true}) async {
-    await Hive.initFlutter();
+  Future<void> init({bool seed = true, String? overridePath}) async {
+    if (overridePath != null) {
+      Hive.init(overridePath);
+    } else {
+      await Hive.initFlutter();
+    }
     _products = await Hive.openBox(_boxProducts);
     _ingredients = await Hive.openBox(_boxIngredients);
     _ledger = await Hive.openBox(_boxLedger);
@@ -43,7 +47,7 @@ class AppRepository {
     _loadAll();
 
     if (seed && _meta.get('seeded_v2') != true) {
-      if (products.isEmpty) _seedSampleData();
+      if (products.isEmpty) await _seedSampleData();
       await _meta.put('seeded_v2', true);
     }
   }
@@ -355,7 +359,7 @@ class AppRepository {
 
   // ---------------- 샘플 데이터 ----------------
 
-  void _seedSampleData() {
+  Future<void> _seedSampleData() async {
     final now = DateTime.now();
     final today = dateKey(now);
 
@@ -455,7 +459,7 @@ class AppRepository {
     ];
     for (final i in seedIngredients) {
       ingredients.add(i);
-      _ingredients.put(i.id, i.toJson());
+      await _ingredients.put(i.id, i.toJson());
     }
 
     final saltBreadId = newId('p_');
@@ -476,7 +480,7 @@ class AppRepository {
     ];
     for (final p in seedProducts) {
       products.add(p);
-      _products.put(p.id, p.toJson());
+      await _products.put(p.id, p.toJson());
     }
 
     // 레시피
@@ -607,7 +611,7 @@ class AppRepository {
     ];
     for (final r in seedRecipes) {
       recipes.add(r);
-      _recipes.put(r.id, r.toJson());
+      await _recipes.put(r.id, r.toJson());
     }
 
     // 입고 원장 샘플
@@ -660,7 +664,7 @@ class AppRepository {
     ];
     for (final e in seedLedger) {
       ledger.add(e);
-      _ledger.put(e.id, e.toJson());
+      await _ledger.put(e.id, e.toJson());
     }
 
     // 오늘 생산/마감 샘플
@@ -680,6 +684,6 @@ class AppRepository {
       },
     );
     dailyRecords.add(record);
-    _daily.put(record.dateKey, record.toJson());
+    await _daily.put(record.dateKey, record.toJson());
   }
 }
